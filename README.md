@@ -87,7 +87,7 @@ GPU / 显存 / 驱动   NVIDIA GeForce RTX 4060, 8188 MiB, ...   OK
 ├─ CONTRIBUTING.md
 ├─ CHANGELOG.md
 ├─ models.txt                   模型清单样例
-├─ 推送步骤.md                  首次推送到 GitHub 的操作清单
+├─ 收尾清单.md                  上线后待办（About、Topics、本地 git）
 ├─ scripts/
 │  ├─ 01-install-ollama.ps1
 │  ├─ 02-pull-models.ps1
