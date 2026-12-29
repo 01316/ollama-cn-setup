@@ -1,0 +1,14 @@
+# 模型清单：每行一个，# 开头为注释
+# 用法：pwsh -ExecutionPolicy Bypass -File .\scripts\02-pull-models.ps1 -List .\models.txt
+
+# 2 GB 显存的老卡也放得下
+qwen2.5:1.5b
+
+# 轻量，先体验
+qwen2.5:3b
+
+# 中文主力
+qwen2.5:7b
+
+# 写代码
+qwen2.5-coder:7b
