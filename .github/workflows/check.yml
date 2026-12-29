@@ -1,0 +1,32 @@
+name: 语法检查
+
+on:
+  push:
+    branches: ['main']
+  pull_request:
+
+jobs:
+  powershell-parse:
+    name: 解析所有 .ps1（不执行）
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 语法检查
+        shell: pwsh
+        run: |
+          $files = Get-ChildItem -Path ./scripts -Filter *.ps1 -Recurse
+          if ($files.Count -eq 0) { Write-Host '没有脚本，跳过'; exit 0 }
+          $failed = 0
+          foreach ($f in $files) {
+            $errors = $null
+            [System.Management.Automation.Language.Parser]::ParseFile($f.FullName, [ref]$null, [ref]$errors) | Out-Null
+            if ($errors.Count -gt 0) {
+              $failed++
+              Write-Host "::error file=$($f.Name)::$($errors[0].Message)"
+            }
+            else {
+              Write-Host "OK  $($f.Name)"
+            }
+          }
+          if ($failed -gt 0) { exit 1 }
