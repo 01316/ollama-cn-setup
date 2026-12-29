@@ -1,0 +1,62 @@
+# ---- Windows ----
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
+
+# ---- 系统与运行时 ----
+*.log
+*.tmp
+*.bak
+~$*
+
+# ---- PowerShell ----
+*.ps1xml.bak
+.psgallery/
+PSScriptAnalyzerSettings.psd1.bak
+
+# ---- Python（脚本里可能用到 python 做数据处理）----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.env
+.pytest_cache/
+
+# ---- Node / 前端 ----
+node_modules/
+dist/
+build/
+.next/
+.cache/
+*.tsbuildinfo
+npm-debug.log*
+yarn-error.log*
+
+# ---- 编辑器 ----
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.swp
+*.swo
+
+# ---- 密钥与本地配置（禁止入库）----
+*.secret
+secrets.*
+config.local.*
+local.settings.json
+*.pem
+*.key
+
+# ---- 模型与下载产物（体积大，不入库）----
+models/
+*.gguf
+*.safetensors
+OllamaSetup.exe
+downloads/
+tmp/
+
+# ---- Open WebUI 本地数据 ----
+open-webui-data/
